@@ -14,6 +14,7 @@
       "imageQuestionsPerPost": 1
     },
     "sdle": {
+      "paused": true,
       "chat": "@sdlebrain",
       "source": "smle",
       "project": "sdlebrain",
