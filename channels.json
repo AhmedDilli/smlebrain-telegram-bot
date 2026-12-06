@@ -24,6 +24,16 @@
       "questionsPerPost": 5,
       "imageQuestionsPerPost": 1
     },
+    "snle": {
+      "paused": true,
+      "chat": "@snlebrain",
+      "source": "smle",
+      "keyEnv": "SNLE_FIREBASE_SERVICE_ACCOUNT",
+      "imagesInBank": true,
+      "postsPerDay": 1,
+      "questionsPerPost": 5,
+      "imageQuestionsPerPost": 1
+    },
     "fm_part1": {
       "chat": "@fm_part1",
       "source": "residency",
