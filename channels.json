@@ -28,6 +28,7 @@
       "paused": true,
       "chat": "@snlebrain",
       "source": "smle",
+      "project": "snlebrain",
       "keyEnv": "SNLE_FIREBASE_SERVICE_ACCOUNT",
       "imagesInBank": true,
       "postsPerDay": 1,
