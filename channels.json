@@ -25,7 +25,6 @@
       "imageQuestionsPerPost": 1
     },
     "snle": {
-      "paused": true,
       "chat": "@snlebrain",
       "source": "smle",
       "project": "snlebrain",
