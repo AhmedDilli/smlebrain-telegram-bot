@@ -15,7 +15,7 @@ One bot (@Smlebrainbot) posts questions to several Telegram channels every day. 
 | @oby_part1 | Residency Brain `obgyn_p1` | 1 question at a random time |
 | @derm_part1 | Residency Brain `derm_p1` | **Paused.** When on: 1 question at a random time |
 
-All times are random between 10:00 AM and 5:00 PM Riyadh time (SDLE: 4:00 PM to 11:00 PM), different every day. A channel with several posts a day has them spread across the day, at least 20 minutes apart. No question is ever posted twice to the same channel.
+All times are random between 10:00 AM and 5:00 PM Riyadh time (SDLE and SNLE: 4:00 PM to 11:00 PM), different every day. A channel with several posts a day has them spread across the day, at least 20 minutes apart. No question is ever posted twice to the same channel.
 
 ## What a post looks like
 
@@ -58,7 +58,7 @@ Add an entry to `channels.json`, and add the same name to the `channel` options 
 }
 ```
 
-`bank` is the bank id in Residency Brain (`derm_p1`, `gs_p1`, `er_p1`, …). `postsPerDay` × `questionsPerPost` is the number of questions a day. The 10 AM–5 PM window is `window` at the top of the file; a channel can have its own with `"window": {"from": "16:00", "to": "23:00"}` (SDLE does).
+`bank` is the bank id in Residency Brain (`derm_p1`, `gs_p1`, `er_p1`, …). `postsPerDay` × `questionsPerPost` is the number of questions a day. The 10 AM–5 PM window is `window` at the top of the file; a channel can have its own with `"window": {"from": "16:00", "to": "23:00"}` (SDLE and SNLE do).
 
 ## Pausing a channel
 

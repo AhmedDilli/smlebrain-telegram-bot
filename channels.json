@@ -37,7 +37,11 @@
       "questionsPerPost": 1,
       "showAnswer": true,
       "footerHtml": "📚✨ <b>هل استفدت من أسئلة اليوم؟</b> ✨📚\n\n🤝 <b>شارك القناة مع زملائك وأصدقائك</b> ليستفيد الجميع معك! 💙\n📲 أرسل لهم الرابط الآن 👇\n@snlebrain\n\n━━━━━━━━━━━━━━\n\n🌐 <b>زوروا موقعنا</b>\n👉 <a href=\"https://snlebrain.com\">snlebrain.com</a> 👈\n\n✅ المزيد والمزيد من الأسئلة\n💡 شروحات مفصلة لكل سؤال\n🚀 ومميزات كثيرة أخرى بانتظارك\n\n🎯 بالتوفيق للجميع في الاختبار! 🩺🌟",
-      "imagePostsPerDay": 3
+      "imagePostsPerDay": 3,
+      "window": {
+        "from": "16:00",
+        "to": "23:00"
+      }
     },
     "fm_part1": {
       "chat": "@fm_part1",
