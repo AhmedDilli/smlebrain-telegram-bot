@@ -8,9 +8,9 @@
     "smle": {
       "chatEnv": "TELEGRAM_CHANNEL",
       "source": "smle",
-      "postsPerDay": 1,
-      "questionsPerPost": 5,
-      "imageQuestionsPerPost": 1
+      "postsPerDay": 5,
+      "questionsPerPost": 1,
+      "imagePostsPerDay": 1
     },
     "sdle": {
       "chat": "@sdlebrain",
@@ -18,9 +18,9 @@
       "project": "sdlebrain",
       "keyEnv": "SDLE_FIREBASE_SERVICE_ACCOUNT",
       "imagesInBank": true,
-      "postsPerDay": 1,
-      "questionsPerPost": 5,
-      "imageQuestionsPerPost": 1
+      "postsPerDay": 5,
+      "questionsPerPost": 1,
+      "imagePostsPerDay": 1
     },
     "snle": {
       "chat": "@snlebrain",
