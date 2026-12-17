@@ -18,9 +18,14 @@
       "project": "sdlebrain",
       "keyEnv": "SDLE_FIREBASE_SERVICE_ACCOUNT",
       "imagesInBank": true,
-      "postsPerDay": 5,
+      "postsPerDay": 8,
       "questionsPerPost": 1,
-      "imagePostsPerDay": 1
+      "imagePostsPerDay": 2,
+      "showAnswer": true,
+      "window": {
+        "from": "16:00",
+        "to": "23:00"
+      }
     },
     "snle": {
       "chat": "@snlebrain",

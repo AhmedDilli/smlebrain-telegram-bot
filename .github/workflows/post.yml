@@ -5,10 +5,10 @@ on:
     # Starts the day's poster, which stays awake through 10 AM - 5 PM Riyadh
     # and posts at each exact minute (see daemon() in run.js). GitHub skips
     # many scheduled runs and starts others hours late, so it tries every
-    # hour from 3:05 AM to 4:05 PM Riyadh (UTC+3). One start a day is enough;
+    # hour from 3:05 AM to 10:05 PM Riyadh (UTC+3). One start a day is enough;
     # extra starts find the work already done or waiting. A run that starts
     # early just waits until 10 AM.
-    - cron: '5 0-13 * * *'
+    - cron: '5 0-19 * * *'
   # "Run workflow" on the Actions tab: posts to one channel right away.
   # The poster also uses this to start its own replacement (daemon: true).
   workflow_dispatch:

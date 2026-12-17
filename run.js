@@ -33,6 +33,8 @@ const { SmleSource } = require('./lib/smle');
 const { ResidencySource } = require('./lib/residency');
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'channels.json'), 'utf8'));
+/** A channel's posting window: the shared one, unless the channel sets its own from/to. */
+const windowFor = (channel) => ({ ...config.window, ...(channel.window || {}) });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Firestore for each Firebase project, created only when a channel needs it. */
@@ -152,7 +154,10 @@ async function run(env = process.env, { now = () => new Date(), log = console.lo
  * run comes next picks up exactly where this one stopped.
  */
 async function daemon({ env, telegram, state, sourceFor, log, now, wait, commit, dispatch }) {
-  const { timeZone, to } = config.window;
+  const { timeZone } = config.window;
+  // The day's poster stays awake until the latest window of any running channel closes.
+  const to = Object.values(config.channels).filter((c) => !c.paused)
+    .map((c) => windowFor(c).to).sort((a, b) => minutesOf(a) - minutesOf(b)).pop() || config.window.to;
   const budgetMinutes = Number(env.DAEMON_BUDGET_MINUTES || 330);
   const startedAt = now().getTime();
   const failures = new Map(); // "key#slot" -> { count, retryAt }
@@ -175,9 +180,9 @@ async function daemon({ env, telegram, state, sourceFor, log, now, wait, commit,
     if (!plans.has(date)) {
       plans.clear();
       plans.set(date, Object.fromEntries(Object.entries(config.channels).filter(([, channel]) => !channel.paused).map(([key, channel]) => [key,
-        remainingPlan(key, date, channel.postsPerDay, config.window, minutes, (slot) => isDone(key, date, slot))])));
+        remainingPlan(key, date, channel.postsPerDay, windowFor(channel), minutes, (slot) => isDone(key, date, slot))])));
       const caughtUp = Object.entries(plans.get(date))
-        .filter(([key, list]) => list.some(({ slot, at }) => at !== postTimes(key, date, config.channels[key].postsPerDay, config.window)[slot]));
+        .filter(([key, list]) => list.some(({ slot, at }) => at !== postTimes(key, date, config.channels[key].postsPerDay, windowFor(config.channels[key]))[slot]));
       if (caughtUp.length) log(`Started late: spreading the rest of today's posts for ${caughtUp.map(([k]) => k).join(', ')} over the remaining hours.`);
     }
 

@@ -5,7 +5,7 @@ One bot (@Smlebrainbot) posts questions to several Telegram channels every day. 
 | Channel | Questions from | Each day |
 |---|---|---|
 | SMLE (`TELEGRAM_CHANNEL` secret) | SMLE Brain `bankQuestions` and `imageQuestions`, current month | 5 questions spread through the day (1 per post, 1 of the 5 is a picture question) |
-| SDLE (@sdlebrain) | SDLE Brain `bankQuestions` (images are in the same bank), current month | 5 questions spread through the day (1 per post, 1 of the 5 is a picture question) |
+| SDLE (@sdlebrain) | SDLE Brain `bankQuestions` (images are in the same bank), current month | 8 questions between 4 PM and 11 PM (1 per post, 2 of the 8 are picture questions), with the answer letter under each |
 | SNLE (@snlebrain) | SNLE Brain `bankQuestions` (images are in the same bank), current month | 10 questions spread through the day (1 per post, 3 of the 10 are picture questions), then an Arabic message asking members to share the channel and visit snlebrain.com after the last one |
 | @fm_part1 | Residency Brain `fm_p1` | 1 question at a random time |
 | @im_part1 | Residency Brain `im_p1` | 1 question at a random time |
@@ -15,7 +15,7 @@ One bot (@Smlebrainbot) posts questions to several Telegram channels every day. 
 | @oby_part1 | Residency Brain `obgyn_p1` | 1 question at a random time |
 | @derm_part1 | Residency Brain `derm_p1` | **Paused.** When on: 1 question at a random time |
 
-All times are random between 10:00 AM and 5:00 PM Riyadh time, different every day. A channel with several posts a day has them spread across the day, at least 20 minutes apart. No question is ever posted twice to the same channel.
+All times are random between 10:00 AM and 5:00 PM Riyadh time (SDLE: 4:00 PM to 11:00 PM), different every day. A channel with several posts a day has them spread across the day, at least 20 minutes apart. No question is ever posted twice to the same channel.
 
 ## What a post looks like
 
@@ -58,7 +58,7 @@ Add an entry to `channels.json`, and add the same name to the `channel` options 
 }
 ```
 
-`bank` is the bank id in Residency Brain (`derm_p1`, `gs_p1`, `er_p1`, …). `postsPerDay` × `questionsPerPost` is the number of questions a day. The 10 AM–5 PM window is `window` at the top of the file.
+`bank` is the bank id in Residency Brain (`derm_p1`, `gs_p1`, `er_p1`, …). `postsPerDay` × `questionsPerPost` is the number of questions a day. The 10 AM–5 PM window is `window` at the top of the file; a channel can have its own with `"window": {"from": "16:00", "to": "23:00"}` (SDLE does).
 
 ## Pausing a channel
 
@@ -70,7 +70,7 @@ Actions tab → "Post questions" → Run workflow. Pick a channel and how many p
 
 ## How it works
 
-- GitHub's timed schedule skips many runs on busy days, so it's only used to start the day. A run starts early (the schedule tries every hour from 3:05 AM to 4:05 PM, and one success is enough), then stays awake through 10 AM–5 PM and sends each post at its exact minute. A run can last 6 hours at most, so before that it starts its own replacement through GitHub's API, and those runs aren't skipped. If GitHub starts the day late anyway, the posts already missed are spread over the rest of the day, so each channel still gets its full count.
+- GitHub's timed schedule skips many runs on busy days, so it's only used to start the day. A run starts early (the schedule tries every hour from 3:05 AM to 10:05 PM, and one success is enough), then stays awake until the last window closes and sends each post at its exact minute. A run can last 6 hours at most, so before that it starts its own replacement through GitHub's API, and those runs aren't skipped. If GitHub starts the day late anyway, the posts already missed are spread over the rest of the day, so each channel still gets its full count.
 - While the day's run is going, a run started by hand waits in line until it finishes, around 5 PM.
 - `state/<channel>.json` records each channel's posted question ids and which of today's posts are done. The workflow commits it after every run.
 - SMLE questions come from Firestore `bankQuestions`, queried by `Month`. Residency Brain banks are read from the `banks` catalog, then downloaded from Storage.
