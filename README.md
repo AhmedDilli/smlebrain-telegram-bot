@@ -6,7 +6,7 @@ One bot (@Smlebrainbot) posts questions to several Telegram channels every day. 
 |---|---|---|
 | SMLE (`TELEGRAM_CHANNEL` secret) | SMLE Brain `bankQuestions` and `imageQuestions`, current month | 5 questions together (1 image question + 4 text), at one random time |
 | SDLE (@sdlebrain) | SDLE Brain `bankQuestions` (images are in the same bank), current month | 5 questions together (1 image question + 4 text), at one random time |
-| SNLE (@snlebrain) | SNLE Brain `bankQuestions` (images are in the same bank), current month | 8 questions together (1 image question + 7 text), then an Arabic message asking members to share the channel and visit snlebrain.com, at one random time |
+| SNLE (@snlebrain) | SNLE Brain `bankQuestions` (images are in the same bank), current month | 10 questions spread through the day (1 per post, 3 of the 10 are picture questions), then an Arabic message asking members to share the channel and visit snlebrain.com after the last one |
 | @fm_part1 | Residency Brain `fm_p1` | 1 question at a random time |
 | @im_part1 | Residency Brain `im_p1` | 1 question at a random time |
 | @peds_part1 | Residency Brain `peds_p1` | 1 question at a random time |

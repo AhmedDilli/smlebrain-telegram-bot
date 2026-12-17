@@ -25,7 +25,7 @@
 const path = require('path');
 const fs = require('fs');
 
-const { remainingPlan, postTimes, clock, localNow, minutesOf, MAX_LATE } = require('./lib/schedule');
+const { remainingPlan, postTimes, imageSlots, clock, localNow, minutesOf, MAX_LATE } = require('./lib/schedule');
 const { commitState, dispatchContinuation } = require('./lib/github');
 const { StateStore } = require('./lib/state');
 const { Telegram } = require('./lib/telegram');
@@ -86,22 +86,34 @@ function chatFor(key, env) {
   return chat;
 }
 
-/** Sends one post (questionsPerPost questions) to a channel. */
-async function postOnce({ key, env, telegram, state, sourceFor, log }) {
+/**
+ * Sends one post (questionsPerPost questions) to a channel.
+ *
+ * [slot] and [date] say which of the day's posts this is. A channel with
+ * imagePostsPerDay has that many of its posts (chosen at random but fixed for
+ * the day) carry a picture question; footerHtml goes out after the day's last
+ * post. A post sent by hand has neither.
+ */
+async function postOnce({ key, env, telegram, state, sourceFor, log, slot, date }) {
   const channel = config.channels[key];
   const source = sourceFor(key);
   const chat = chatFor(key, env);
-  const picked = await source.pick(channel.questionsPerPost, state.postedSet(key));
+  const scheduled = slot !== undefined && date !== undefined;
+  const imageCount = scheduled && channel.imagePostsPerDay
+    ? (imageSlots(key, date, channel.postsPerDay, channel.imagePostsPerDay).includes(slot) ? 1 : 0)
+    : undefined; // the channel's own imageQuestionsPerPost
+  const picked = await source.pick(channel.questionsPerPost, state.postedSet(key), imageCount === undefined ? {} : { imageCount });
   for (const [i, item] of picked.entries()) {
     const sent = await source.send(telegram, chat, item);
     if (sent !== false && !telegram.dryRun) state.addPosted(key, item.id); // saved per question
     if (i < picked.length - 1) await sleep(1500);
   }
   log(`${key}: posted ${picked.map((q) => q.id).join(', ')}`);
-  // A closing message (for example a share-the-channel note) after the questions.
-  // The questions are already out and recorded, so a failure here must never
-  // fail the post (a retry would send another set of questions).
-  if (channel.footerHtml && picked.length > 0) {
+  // A closing message (for example a share-the-channel note) after the last
+  // post of the day. The questions are already out and recorded, so a failure
+  // here must never fail the post (a retry would send more questions).
+  const closing = scheduled ? slot === channel.postsPerDay - 1 : channel.questionsPerPost > 1;
+  if (channel.footerHtml && picked.length > 0 && closing) {
     try {
       await sleep(2000);
       await telegram.sendHtml(chat, channel.footerHtml);
@@ -183,7 +195,7 @@ async function daemon({ env, telegram, state, sourceFor, log, now, wait, commit,
 
     for (const post of open.filter((p) => p.at <= minutes && !blocked(p, current.getTime()))) {
       try {
-        await postOnce({ key: post.key, env, telegram, state, sourceFor, log });
+        await postOnce({ key: post.key, env, telegram, state, sourceFor, log, slot: post.slot, date: post.date });
         if (!telegram.dryRun) state.markDone(post.key, post.date, post.slot);
         commit(`Posted ${post.key} #${post.slot + 1}`);
       } catch (error) {
@@ -223,4 +235,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, daemon, config };
+module.exports = { run, daemon, postOnce, config };
