@@ -31,7 +31,8 @@
       "imagesInBank": true,
       "postsPerDay": 1,
       "questionsPerPost": 5,
-      "imageQuestionsPerPost": 1
+      "imageQuestionsPerPost": 1,
+      "showAnswer": true
     },
     "fm_part1": {
       "chat": "@fm_part1",

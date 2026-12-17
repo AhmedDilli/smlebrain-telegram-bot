@@ -62,6 +62,7 @@ function makeSources(env, firestore) {
           month: env.SMLE_MONTH || '',
           imageCount: channel.imageQuestionsPerPost || 0,
           imagesInBank: Boolean(channel.imagesInBank),
+          showAnswer: Boolean(channel.showAnswer),
           ...(channel.bankCollection ? { bankCollection: channel.bankCollection } : {}),
           ...(channel.imageCollection ? { imageCollection: channel.imageCollection } : {}),
         });
