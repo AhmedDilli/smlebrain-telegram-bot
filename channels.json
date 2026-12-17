@@ -29,9 +29,10 @@
       "keyEnv": "SNLE_FIREBASE_SERVICE_ACCOUNT",
       "imagesInBank": true,
       "postsPerDay": 1,
-      "questionsPerPost": 5,
+      "questionsPerPost": 8,
       "imageQuestionsPerPost": 1,
-      "showAnswer": true
+      "showAnswer": true,
+      "footerHtml": "📚✨ <b>هل استفدت من أسئلة اليوم؟</b> ✨📚\n\n🤝 <b>شارك القناة مع زملائك وأصدقائك</b> ليستفيد الجميع معك! 💙\n📲 أرسل لهم الرابط الآن 👇\n@snlebrain\n\n━━━━━━━━━━━━━━\n\n🌐 <b>زوروا موقعنا</b>\n👉 <a href=\"https://snlebrain.com\">snlebrain.com</a> 👈\n\n✅ المزيد والمزيد من الأسئلة\n💡 شروحات مفصلة لكل سؤال\n🚀 ومميزات كثيرة أخرى بانتظارك\n\n🎯 بالتوفيق للجميع في الاختبار! 🩺🌟"
     },
     "fm_part1": {
       "chat": "@fm_part1",

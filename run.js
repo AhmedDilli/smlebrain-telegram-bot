@@ -98,6 +98,17 @@ async function postOnce({ key, env, telegram, state, sourceFor, log }) {
     if (i < picked.length - 1) await sleep(1500);
   }
   log(`${key}: posted ${picked.map((q) => q.id).join(', ')}`);
+  // A closing message (for example a share-the-channel note) after the questions.
+  // The questions are already out and recorded, so a failure here must never
+  // fail the post (a retry would send another set of questions).
+  if (channel.footerHtml && picked.length > 0) {
+    try {
+      await sleep(2000);
+      await telegram.sendHtml(chat, channel.footerHtml);
+    } catch (error) {
+      log(`::warning::${key}: closing message not sent (${String(error.message).replace(/\r?\n/g, ' ')})`);
+    }
+  }
 }
 
 async function run(env = process.env, { now = () => new Date(), log = console.log, wait = sleep, ...overrides } = {}) {
