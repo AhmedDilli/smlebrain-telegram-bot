@@ -112,13 +112,15 @@ async function postOnce({ key, env, telegram, state, sourceFor, log, slot, date 
   }
   log(`${key}: posted ${picked.map((q) => q.id).join(', ')}`);
   // A closing message (for example a share-the-channel note) after the last
-  // post of the day. The questions are already out and recorded, so a failure
-  // here must never fail the post (a retry would send more questions).
-  const closing = scheduled ? slot === channel.postsPerDay - 1 : channel.questionsPerPost > 1;
-  if (channel.footerHtml && picked.length > 0 && closing) {
+  // post of the day, every footerEveryDays days (default: every day). The
+  // questions are already out and recorded, so a failure here must never fail
+  // the post (a retry would send more questions). Posts sent by hand get none.
+  const closing = scheduled && slot === channel.postsPerDay - 1;
+  if (channel.footerHtml && picked.length > 0 && closing && state.footerDue(key, date, channel.footerEveryDays || 1)) {
     try {
       await sleep(2000);
       await telegram.sendHtml(chat, channel.footerHtml);
+      if (!telegram.dryRun) state.markFooter(key, date);
     } catch (error) {
       log(`::warning::${key}: closing message not sent (${String(error.message).replace(/\r?\n/g, ' ')})`);
     }
