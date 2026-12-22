@@ -27,7 +27,7 @@
         "to": "23:00"
       },
       "footerHtml": "📚✨ <b>هل استفدت من أسئلة اليوم؟</b> ✨📚\n\n🤝 <b>شارك القناة مع زملائك وأصدقائك</b> ليستفيد الجميع معك! 💙\n📲 أرسل لهم الرابط الآن 👇\n@sdlebrain\n\n━━━━━━━━━━━━━━\n\n🌐 <b>زوروا موقعنا</b>\n👉 <a href=\"https://sdlebrain.com\">sdlebrain.com</a> 👈\n\n✅ المزيد والمزيد من الأسئلة\n💡 شروحات مفصلة لكل سؤال\n🚀 ومميزات كثيرة أخرى بانتظارك\n\n🎯 بالتوفيق للجميع في الاختبار! 🦷🌟",
-      "footerEveryDays": 2
+      "footerEveryDays": 3
     },
     "snle": {
       "chat": "@snlebrain",
@@ -44,7 +44,7 @@
         "from": "16:00",
         "to": "23:00"
       },
-      "footerEveryDays": 2
+      "footerEveryDays": 3
     },
     "fm_part1": {
       "chat": "@fm_part1",

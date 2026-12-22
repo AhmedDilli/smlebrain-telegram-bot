@@ -5,8 +5,8 @@ One bot (@Smlebrainbot) posts questions to several Telegram channels every day. 
 | Channel | Questions from | Each day |
 |---|---|---|
 | SMLE (`TELEGRAM_CHANNEL` secret) | SMLE Brain `bankQuestions` and `imageQuestions`, current month | 5 questions spread through the day (1 per post, 1 of the 5 is a picture question) |
-| SDLE (@sdlebrain) | SDLE Brain `bankQuestions` (images are in the same bank), current month | 8 questions between 4 PM and 11 PM (1 per post, 2 of the 8 are picture questions), with the answer letter under each, then, every second day, an Arabic message asking members to share the channel and visit sdlebrain.com after the last one |
-| SNLE (@snlebrain) | SNLE Brain `bankQuestions` (images are in the same bank), current month | 10 questions spread through the day (1 per post, 3 of the 10 are picture questions), then, every second day, an Arabic message asking members to share the channel and visit snlebrain.com after the last one |
+| SDLE (@sdlebrain) | SDLE Brain `bankQuestions` (images are in the same bank), current month | 8 questions between 4 PM and 11 PM (1 per post, 2 of the 8 are picture questions), with the answer letter under each, then, every third day, an Arabic message asking members to share the channel and visit sdlebrain.com after the last one |
+| SNLE (@snlebrain) | SNLE Brain `bankQuestions` (images are in the same bank), current month | 10 questions spread through the day (1 per post, 3 of the 10 are picture questions), then, every third day, an Arabic message asking members to share the channel and visit snlebrain.com after the last one |
 | @fm_part1 | Residency Brain `fm_p1` | 1 question at a random time |
 | @im_part1 | Residency Brain `im_p1` | 1 question at a random time |
 | @peds_part1 | Residency Brain `peds_p1` | 1 question at a random time |
