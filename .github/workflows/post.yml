@@ -39,7 +39,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350 # GitHub's limit is 360; the poster hands over at 330
     steps:
+      # Take the newest main, not the commit that was current when this run was
+      # queued: a run that waited behind another would otherwise read old state
+      # and post the same questions again.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
