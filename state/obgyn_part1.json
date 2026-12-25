@@ -76,10 +76,11 @@
     "OBGYNP1-0185",
     "OBGYNP1-0503",
     "OBGYNP1-0926",
-    "OBGYNP1-0720"
+    "OBGYNP1-0720",
+    "OBGYNP1-0774"
   ],
   "today": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "slots": [
       0
     ]
